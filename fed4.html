@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Treats Bakery</title>
+
+  <style>
+    /* Reset some defaults */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      line-height: 1.6;
+      background-color: #fff8f2;
+      color: #333;
+    }
+
+    /* Fixed Navigation Bar */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #ffb347;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    nav h1 {
+      font-size: 24px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #333;
+    }
+
+    /* Header Section */
+    header {
+      margin-top: 80px; /* space for fixed nav */
+      background: url('https://images.unsplash.com/photo-1551024709-8f23befc6f87') no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    header h2 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    header p {
+      font-size: 1.2em;
+    }
+
+    /* Slideshow Section */
+    .slideshow {
+      position: relative;
+      max-width: 800px;
+      margin: 50px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .slides {
+      display: flex;
+      width: 300%;
+      animation: slideShow 12s infinite;
+    }
+
+    .slides img {
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    @keyframes slideShow {
+      0% { transform: translateX(0); }
+      33% { transform: translateX(-100%); }
+      66% { transform: translateX(-200%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* Product Section */
+    section.products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      width: 250px;
+      text-align: center;
+      padding: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #333;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        background-color: #ffb347;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        display: none;
+      }
+
+      nav:hover ul {
+        display: flex;
+      }
+
+      header h2 {
+        font-size: 1.8em;
+      }
+
+      .slides img {
+        height: 250px;
+        object-fit: cover;
+      }
+
+      section.products {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .product-card {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h1>Sweet Treats 🍰</h1>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Menu</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Header -->
+  <header>
+    <h2>Freshly Baked Every Day</h2>
+    <p>Delicious cakes, pastries, and breads made with love ❤️</p>
+  </header>
+
+  <!-- Slideshow -->
+  <div class="slideshow">
+    <div class="slides">
+      <img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2" alt="Cupcakes">
+      <img src="https://images.unsplash.com/photo-1608219959303-5c59c963a2f6" alt="Cakes">
+      <img src="https://images.unsplash.com/photo-1565958011705-44e2118cd5c3" alt="Donuts">
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <section class="products">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1587248720329-5b8e9f9f9d1a" alt="Chocolate Cake">
+      <h3>Chocolate Cake</h3>
+      <p>Rich, moist, and made with premium cocoa.</p>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1565958011705-44e2118cd5c3" alt="Donuts">
+      <h3>Glazed Donuts</h3>
+      <p>Soft donuts coated with a sweet glaze.</p>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1559628233-016a7b628fc4" alt="Cupcakes">
+      <h3>Assorted Cupcakes</h3>
+      <p>Colorful, creamy, and perfect for any occasion.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Sweet Treats Bakery | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
